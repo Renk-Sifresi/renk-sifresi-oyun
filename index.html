@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#4b3020">
+<title>Renk Şifresi — Gizli Kodu Çöz</title>
+<style>
+:root{--ink:#382316;--wood:#b9794d;--wood2:#d69a6c;--felt:#267d68;--cream:#fff4df;--gold:#e8c38b;--bg:#f4eee5;--page-grad:radial-gradient(ellipse at top,#fffaf1,#e9ddcc);--card-bg:#fffaf2;--card-border:#e3d2bd;--card-title:#62442d;--tab-bg:#fff9ef;--tab-ink:#67452d;--tab-border:#c9ad91;--tab-active-bg:#593923;--tab-active-ink:#fff1d8;--slot-bg:#f4eadc;--slot-border:#c8b39d;--btn-light-bg:#efe3d4;--btn-light-ink:#68472e;--btn-light-border:#ddc8b0;--btn-dark-bg:#553722;--btn-dark-ink:#fff2dc;--status-bg:#f7eddf;--muted:#947d67;--info:#806b57;--level-bg:#f8f0e6;--level-border:#d9c6b0;--level-ink:#65472f;--level-active-bg:#65432b;--panel-grad:linear-gradient(145deg,#d69b6c,#b87950 55%,#a96d47);--panel-border:#8d5938;--panel-head:#57351f;--well-bg:#71452d;--well-border:#e6b58d;--logo:#4d2e1c;--mark:#815333;--tag:#8a6b51;--footer:#a18a73;--swatch-selected:#49301f;--row-border:#eadccc}
+body.dark{--ink:#f1e3d3;--felt:#2b957c;--page-grad:radial-gradient(ellipse at top,#241913,#140e0b);--card-bg:#211712;--card-border:#3c2a20;--card-title:#e2c3a4;--tab-bg:#211712;--tab-ink:#dfc0a0;--tab-border:#433025;--tab-active-bg:#b9794d;--tab-active-ink:#19100b;--slot-bg:#19110d;--slot-border:#4a3529;--btn-light-bg:#2e2019;--btn-light-ink:#ebd2b6;--btn-light-border:#4a3529;--btn-dark-bg:#d69a6c;--btn-dark-ink:#1d120c;--status-bg:#261a14;--muted:#a88f79;--info:#bfa68f;--level-bg:#291d17;--level-border:#453126;--level-ink:#dfbfa0;--level-active-bg:#b9794d;--panel-grad:linear-gradient(145deg,#5a3b29,#452c1e 55%,#372217);--panel-border:#6c4934;--panel-head:#ecd2b5;--well-bg:#23150e;--well-border:#7c543c;--logo:#f6e4cd;--mark:#d5a379;--tag:#b8997c;--footer:#7c6552;--swatch-selected:#f7e4cb;--row-border:#3b291f}
+*{box-sizing:border-box}body{margin:0;background:var(--page-grad);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #187eac;outline-offset:3px}
+.wrap{width:min(100% - 24px,560px);margin:0 auto;padding:22px 0 36px}
+header{text-align:center;margin-bottom:16px}.mark{display:inline-flex;align-items:center;gap:8px;color:var(--mark);font-size:11px;font-weight:900;letter-spacing:.2em}.logo{font-family:Georgia,serif;font-size:clamp(30px,8vw,43px);font-weight:900;letter-spacing:.025em;color:var(--logo);text-shadow:0 2px #fff2;margin:5px 0}.tag{font-size:11px;letter-spacing:.16em;color:var(--tag);font-weight:800}
+.topbar{display:flex;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}.pill-btn{border:1px solid var(--tab-border);background:var(--tab-bg);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:11px;font-weight:800}.timer-pill{border:1px solid var(--tab-border);background:var(--card-bg);color:var(--card-title);border-radius:999px;padding:6px 12px;font-size:11px;font-weight:900;font-variant-numeric:tabular-nums}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:15px 0 12px}.tab{border:1px solid var(--tab-border);background:var(--tab-bg);color:var(--tab-ink);border-radius:12px;padding:10px 5px;font-size:12px;font-weight:800}.tab.active{background:var(--tab-active-bg);color:var(--tab-active-ink);border-color:var(--tab-active-bg)}
+.panel{background:var(--panel-grad);border:3px solid var(--panel-border);border-radius:20px;padding:13px;box-shadow:inset 0 2px 5px #fff3,0 8px 18px #00000033}
+.panel-head{display:flex;justify-content:space-between;gap:8px;align-items:center;color:var(--panel-head);font-size:11px;font-weight:900;letter-spacing:.09em;padding:2px 3px 9px}
+.board{display:flex;flex-direction:column;gap:5px}.attempt{display:grid;grid-template-columns:22px 1fr 39px;align-items:center;gap:7px;padding:6px 5px;border-bottom:1px solid #87553655;min-height:43px}.attempt.active{background:#ffffff24;border-radius:10px}.num{font-size:11px;font-weight:900;color:var(--panel-head);text-align:center}.holes{display:grid;grid-template-columns:repeat(4,34px);justify-content:center;gap:9px}.well{width:34px;height:34px;border-radius:50%;border:2px solid var(--well-border);background:var(--well-bg);box-shadow:inset 0 3px 6px #00000070,0 1px 1px #fff3;display:grid;place-items:center;padding:0}.peg{width:25px;height:25px;border-radius:50%;display:block;border:1px solid #ffffff90;box-shadow:inset -3px -4px 6px #0004,inset 2px 2px 4px #fff9,0 2px 3px #00000055}
+.feedback{display:grid;grid-template-columns:repeat(2,9px);gap:4px;justify-content:center}.dot{width:9px;height:9px;border-radius:50%;background:#ffffff38;border:1px solid #fff8}.dot.black{background:#28221e;border-color:#28221e}.dot.white{background:#fff;border-color:#fff}
+.secretbar{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:2px solid var(--panel-border);margin-top:9px;padding:10px 3px 1px;color:var(--panel-head);font-size:11px;font-weight:900}.secret-holes{display:flex;gap:8px}.secret-holes .well{width:31px;height:31px}.secret-holes .peg{width:23px;height:23px}
+.card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;padding:13px;margin-top:12px;box-shadow:0 3px 10px #00000014}.card-title{font-size:12px;font-weight:900;letter-spacing:.08em;margin-bottom:10px;color:var(--card-title)}.slotrow{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:12px}.slot{height:48px;border:2px dashed var(--slot-border);border-radius:13px;background:var(--slot-bg);display:grid;place-items:center}.slot .peg{width:31px;height:31px}.palette{display:flex;justify-content:center;flex-wrap:wrap;gap:13px;padding:7px 0 12px}.swatch{width:39px;height:39px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 5px #00000040,inset -3px -4px 6px #0003,inset 2px 2px 4px #fff9}.swatch.selected{outline:3px solid var(--swatch-selected);outline-offset:3px;transform:scale(1.06)}
+.actions{display:grid;grid-template-columns:1fr 1.7fr;gap:8px}.btn{border:0;border-radius:12px;padding:12px 10px;font-size:13px;font-weight:900}.btn.dark{background:var(--btn-dark-bg);color:var(--btn-dark-ink)}.btn.light{background:var(--btn-light-bg);color:var(--btn-light-ink);border:1px solid var(--btn-light-border)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.status{padding:12px;border-radius:12px;background:var(--status-bg);border:1px solid var(--card-border);text-align:center;font-size:13px;font-weight:750;margin-top:11px;min-height:43px}.status.good{color:#176b4e;background:#e8f5ec}.status.bad{color:#9b392d;background:#fff0e9}
+body.dark .status.good{color:#8ef0c7;background:#16382c;border-color:#265b48}body.dark .status.bad{color:#ff9e92;background:#3a1b17;border-color:#693029}
+.share-wrap{margin-top:8px}.share-btn{width:100%;background:var(--felt);color:#fff8ec;border:0}
+.info{font-size:11px;line-height:1.6;color:var(--info);margin-top:12px}.info strong{color:var(--ink)}.hidden{display:none!important}
+.levels{display:flex;gap:7px}.level{flex:1;border:1px solid var(--level-border);background:var(--level-bg);border-radius:10px;padding:9px 4px;font-size:12px;font-weight:800;color:var(--level-ink)}.level.active{background:var(--level-active-bg);color:var(--tab-active-ink);border-color:var(--level-active-bg)}
+.statrow{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid var(--row-border);font-size:13px}.statrow:last-child{border:0}.muted{color:var(--muted)}.small{font-size:11px}
+#leaderboard ol{margin:0;padding-left:23px}#leaderboard li{padding:7px 2px;border-bottom:1px solid var(--row-border);font-size:13px}
+footer{text-align:center;color:var(--footer);font-size:10px;margin-top:17px}
+@media(max-width:380px){.holes{grid-template-columns:repeat(4,30px);gap:7px}.well{width:31px;height:31px}.peg{width:23px;height:23px}.attempt{grid-template-columns:18px 1fr 34px;gap:4px}.feedback{gap:3px}.swatch{width:36px;height:36px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="mark">✦ MANTIK & DİKKAT ✦</div>
+  <h1 class="logo">RENK ŞİFRESİ</h1>
+  <div class="tag">GİZLİ KODU ÇÖZ · ZİHNİNİ TEST ET</div>
+  <div class="topbar">
+    <span id="timer" class="timer-pill" aria-label="Geçen süre">⏱ 00:00</span>
+    <button id="soundToggle" class="pill-btn" type="button" aria-pressed="true">🔊 Ses: Açık</button>
+    <button id="themeToggle" class="pill-btn" type="button" aria-pressed="false">🌙 Karanlık Mod</button>
+  </div>
+</header>
+<nav class="tabs" aria-label="Oyun menüsü"><button class="tab active" data-page="play">OYNA</button><button class="tab" data-page="daily">GÜNLÜK</button><button class="tab" data-page="records">REKORLAR</button></nav>
+<section id="playPage">
+<div class="card"><div class="card-title">ZORLUK SEÇ</div><div class="levels"><button class="level active" data-level="easy">Kolay<br><span class="small">10 hak</span></button><button class="level" data-level="normal">Normal<br><span class="small">8 hak</span></button><button class="level" data-level="hard">Zor<br><span class="small">6 hak</span></button></div></div>
+<div class="panel" style="margin-top:12px"><div class="panel-head"><span>TAHMİNLERİN</span><span>GERİ BİLDİRİM</span></div><div id="board" class="board"></div><div class="secretbar"><span>GİZLİ ŞİFRE</span><div id="secret" class="secret-holes"></div></div></div>
+<div class="card"><div class="card-title">TAHMİNİNİ OLUŞTUR <span id="count" class="muted" style="float:right">0 / 4</span></div><div id="slots" class="slotrow"></div><div class="small muted" style="text-align:center">Önce bir renk seç, ardından boş yuvalara dokun.</div><div id="palette" class="palette"></div><div class="actions"><button id="clear" class="btn light">TEMİZLE</button><button id="submit" class="btn dark" disabled>TAHMİNİ KONTROL ET</button></div></div>
+<div id="status" class="status" role="status" aria-live="polite">Dört renkli gizli şifreyi bulmaya hazır mısın?</div>
+<div id="shareWrap" class="share-wrap hidden"><button id="shareResult" class="btn share-btn" type="button">📤 Sonucu Paylaş</button></div>
+<div style="display:flex;gap:8px;margin-top:9px;flex-wrap:wrap">
+  <button id="newGame" class="btn light" style="flex:1;min-width:110px">↻ Yeni oyun</button>
+  <button id="hintBtn" class="btn light" style="flex:1;min-width:110px">💡 İpucu (1)</button>
+  <button id="reveal" class="btn light" style="flex:1;min-width:110px">Kuralları gör</button>
+</div>
+<div id="rules" class="card hidden"><div class="card-title">NASIL OYNANIR?</div><div class="info" style="margin:0"><strong>Siyah işaret:</strong> Renk doğru, konum doğru.<br><strong>Beyaz işaret:</strong> Renk doğru, konum yanlış.<br><strong>Boş işaret:</strong> Renk şifrede yok.<br>Her tahmin dört renkten oluşur. Aynı renk birden fazla kez kullanılabilir. İpuçlarının sırası, renklerin konumunu göstermez.</div></div>
+</section>
+<section id="dailyPage" class="hidden">
+<div class="card"><div class="card-title">✦ GÜNÜN ŞİFRESİ</div><div id="today" style="font-size:13px;font-weight:800"></div><p class="info">Bugünün bulmacası herkes için aynıdır. Her gün yeni bir şifre hazırlanır. Günlük bulmaca normal zorluk seviyesindedir.</p><button id="dailyStart" class="btn dark" style="width:100%">GÜNLÜK BULMACAYI OYNA</button><div id="dailyResult" class="info"></div></div>
+</section>
+<section id="recordsPage" class="hidden">
+<div class="card"><div class="card-title">🏆 REKOR TABLOSU</div><div id="leaderboard"><p class="info">Henüz kayıt yok. İlk rekoru sen oluştur!</p></div><div class="info">Rekorlar bu cihazın tarayıcısında saklanır. Başka cihazlarla otomatik paylaşılmaz.</div><button id="clearRecords" class="btn light" style="width:100%;margin-top:10px">REKORLARI SİL</button></div>
+</section>
+<footer>RENK ŞİFRESİ · v1.05</footer>
+</div>
+<script>
+(()=>{
+const colors=[{name:"Kırmızı",hex:"#e74738"},{name:"Mavi",hex:"#36a9d6"},{name:"Sarı",hex:"#f4c52e"},{name:"Yeşil",hex:"#36a17c"},{name:"Mor",hex:"#a44db7"},{name:"Turuncu",hex:"#ed812e"}];
+const modes={easy:{label:"Kolay",tries:10},normal:{label:"Normal",tries:8},hard:{label:"Zor",tries:6}};
+const $=id=>document.getElementById(id);
+let mode="easy",secret=[],guess=[null,null,null,null],history=[],finished=false,wonGame=false,selected=0,daily=false;
+let hintUsed=false,revealedSlots=new Set(),elapsedSec=0,timerId=null;
+let records=read("rs_records",[]);
+let soundEnabled=read("rs_sound",true);
+let darkTheme=read("rs_theme",false);
+let audioCtx=null;
+function read(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function formatTime(sec){const m=String(Math.floor(sec/60)).padStart(2,"0");const s=String(sec%60).padStart(2,"0");return `${m}:${s}`}
+function syncTimer(){$("timer").textContent=`⏱ ${formatTime(elapsedSec)}`}
+function startTimer(){stopTimer();timerId=setInterval(()=>{if(!finished){elapsedSec++;syncTimer()}},1000)}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}}
+function tone(freq,duration,type="sine",delay=0,gainVal=0.08){
+  if(!soundEnabled)return;
+  const Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx)return;
+  if(!audioCtx)audioCtx=new Ctx();
+  if(audioCtx.state==="suspended")audioCtx.resume().catch(()=>{});
+  const now=audioCtx.currentTime+delay;
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+  osc.type=type;
+  osc.frequency.setValueAtTime(freq,now);
+  gain.gain.setValueAtTime(0.0001,now);
+  gain.gain.exponentialRampToValueAtTime(gainVal,now+0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001,now+duration);
+  osc.connect(gain);gain.connect(audioCtx.destination);
+  osc.start(now);osc.stop(now+duration+0.02);
+}
+function sfx(name){
+  if(name==="tap")tone(520,0.06,"triangle",0,0.06);
+  else if(name==="clear")tone(340,0.08,"sine",0,0.05);
+  else if(name==="submit"){tone(587,0.09,"triangle",0,0.07);tone(784,0.11,"triangle",0.08,0.07)}
+  else if(name==="win"){tone(523,0.12,"triangle",0,0.08);tone(659,0.12,"triangle",0.11,0.08);tone(784,0.14,"triangle",0.22,0.09);tone(1046,0.28,"sine",0.34,0.09)}
+  else if(name==="lose"){tone(330,0.18,"sawtooth",0,0.05);tone(247,0.28,"sawtooth",0.16,0.05)}
+}
+function syncSoundBtn(){
+  const btn=$("soundToggle");
+  btn.textContent=soundEnabled?"🔊 Ses: Açık":"🔇 Ses: Kapalı";
+  btn.setAttribute("aria-pressed",String(soundEnabled));
+}
+function syncTheme(){
+  document.body.classList.toggle("dark",darkTheme);
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute("content",darkTheme?"#140e0b":"#4b3020");
+  const btn=$("themeToggle");
+  btn.textContent=darkTheme?"☀️ Açık Mod":"🌙 Karanlık Mod";
+  btn.setAttribute("aria-pressed",String(darkTheme));
+}
+function syncHintBtn(){
+  const btn=$("hintBtn");
+  btn.textContent=hintUsed?"💡 İpucu (0)":"💡 İpucu (1)";
+  btn.disabled=finished||hintUsed;
+}
+function seeded(seed){let x=seed>>>0;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296}}
+function dailyCode(){let d=new Date(),seed=Number(d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0"));let r=seeded(seed);return Array.from({length:4},()=>Math.floor(r()*6))}
+function todayKey(){let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function peg(c,small=false){return `<span class="peg" style="background:${colors[c].hex};${small?"width:22px;height:22px":""}" title="${colors[c].name}"></span>`}
+function evaluate(g,s){let black=0,white=0,gg=[],ss=[];for(let i=0;i<4;i++){if(g[i]===s[i])black++;else{gg.push(g[i]);ss.push(s[i])}}for(const c of gg){let j=ss.indexOf(c);if(j>=0){white++;ss.splice(j,1)}}return{black,white}}
+function buildShareText(){
+  const max=daily?8:modes[mode].tries;
+  const title=daily?`RENK ŞİFRESİ · Günlük (${todayKey()})`:`RENK ŞİFRESİ · ${modes[mode].label}`;
+  const score=wonGame?`${history.length}/${max}`:`X/${max}`;
+  const rows=history.map(h=>"⬛".repeat(h.black)+"⬜".repeat(h.white)+"▫️".repeat(Math.max(0,4-h.black-h.white))).join("\n");
+  return `${title} — ${score} · ⏱ ${formatTime(elapsedSec)}\n${rows}`;
+}
+function start(isDaily=false){daily=isDaily;secret=isDaily?dailyCode():Array.from({length:4},()=>Math.floor(Math.random()*6));guess=[null,null,null,null];history=[];finished=false;wonGame=false;selected=0;hintUsed=false;revealedSlots=new Set();elapsedSec=0;syncTimer();startTimer();$("shareWrap").classList.add("hidden");$("status").className="status";$("status").textContent=isDaily?"Günün şifresini çöz!":"Dört renkli gizli şifreyi bulmaya hazır mısın?";$("secret").innerHTML='<span class="well"></span>'.repeat(4);render()}
+function render(){let max=daily?8:modes[mode].tries;$("board").innerHTML=Array.from({length:max},(_,i)=>{let h=history[i],active=!h&&!finished&&i===history.length;return `<div class="attempt ${active?"active":""}"><span class="num">${i+1}</span><div class="holes">${Array.from({length:4},(_,j)=>h?`<span style="display:grid;place-items:center">${peg(h.guess[j])}</span>`:'<span class="well"></span>').join("")}</div><div class="feedback">${h?Array.from({length:4},(_,j)=>`<i class="dot ${j<h.black?"black":j<h.black+h.white?"white":""}"></i>`).join(""):'<i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i>'}</div></div>`}).join("");
+$("slots").innerHTML=guess.map((c,i)=>`<button class="slot" data-slot="${i}" aria-label="${i+1}. renk">${c===null?"":peg(c)}</button>`).join("");$("count").textContent=guess.filter(x=>x!==null).length+" / 4";$("palette").innerHTML=colors.map((c,i)=>`<button class="swatch ${selected===i?"selected":""}" data-color="${i}" style="background:${c.hex}" aria-label="${c.name}" title="${c.name}"></button>`).join("");$("submit").disabled=finished||guess.some(x=>x===null);$("clear").disabled=finished;syncHintBtn();}
+function end(won){finished=true;stopTimer();wonGame=won;sfx(won?"win":"lose");$("secret").innerHTML=secret.map(c=>`<span class="well">${peg(c)}</span>`).join("");$("status").className="status "+(won?"good":"bad");$("status").textContent=won?`🎉 Harika! Şifreyi ${history.length}. denemede (${formatTime(elapsedSec)}) çözdün.`:`Bu kez olmadı (${formatTime(elapsedSec)}). Gizli şifreyi açtık; tekrar deneyebilirsin.`;$("shareWrap").classList.remove("hidden");if(won){let entry={date:new Date().toLocaleDateString("tr-TR"),mode:daily?"Günlük":modes[mode].label,tries:history.length,sec:elapsedSec};records.push(entry);records.sort((a,b)=>(a.tries-b.tries)||((a.sec??999999)-(b.sec??999999)));records=records.slice(0,20);save("rs_records",records);if(daily)save("rs_daily_"+todayKey(),{won:true,tries:history.length,sec:elapsedSec})}else if(daily)save("rs_daily_"+todayKey(),{won:false,tries:history.length,sec:elapsedSec});render();renderRecords();updateDaily()}
+$("hintBtn").onclick=()=>{
+  if(finished||hintUsed)return;
+  const candidates=[0,1,2,3].filter(i=>!revealedSlots.has(i)&&guess[i]!==secret[i]);
+  const pool=candidates.length?candidates:[0,1,2,3];
+  const idx=pool[Math.floor(Math.random()*pool.length)];
+  guess[idx]=secret[idx];
+  selected=secret[idx];
+  revealedSlots.add(idx);
+  hintUsed=true;
+  sfx("submit");
+  $("status").textContent=`💡 İpucu: ${idx+1}. sıradaki renk ${colors[secret[idx]].name}.`;
+  render();
+};
+$("shareResult").onclick=async()=>{
+  const text=buildShareText();
+  sfx("tap");
+  try{
+    if(navigator.share){await navigator.share({text});return}
+  }catch(e){if(e&&e.name==="AbortError")return}
+  try{
+    await navigator.clipboard.writeText(text);
+    $("status").textContent="📋 Sonuç panoya kopyalandı!";
+  }catch(e){
+    const ta=document.createElement("textarea");
+    ta.value=text;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");$("status").textContent="📋 Sonuç panoya kopyalandı!"}catch(_){$("status").textContent="Paylaşım desteklenmedi."}
+    document.body.removeChild(ta);
+  }
+};
+$("soundToggle").onclick=()=>{soundEnabled=!soundEnabled;save("rs_sound",soundEnabled);syncSoundBtn();if(soundEnabled)sfx("tap")};
+$("themeToggle").onclick=()=>{darkTheme=!darkTheme;save("rs_theme",darkTheme);syncTheme();sfx("tap")};
+$("palette").addEventListener("click",e=>{let b=e.target.closest("[data-color]");if(!b||finished)return;selected=+b.dataset.color;let i=guess.indexOf(null);guess[i<0?0:i]=selected;sfx("tap");render()});
+$("slots").addEventListener("click",e=>{let b=e.target.closest("[data-slot]");if(!b||finished)return;let i=+b.dataset.slot;guess[i]=guess[i]===null?selected:null;sfx("tap");render()});
+$("clear").onclick=()=>{if(!finished){guess=[null,null,null,null];sfx("clear");render()}};
+$("submit").onclick=()=>{if(finished||guess.some(x=>x===null))return;let r=evaluate(guess,secret);history.push({guess:[...guess],...r});if(r.black===4)end(true);else if(history.length>=(daily?8:modes[mode].tries))end(false);else{sfx("submit");guess=[null,null,null,null];$("status").textContent="İpuçlarını incele ve yeni tahminini yap.";render()}};
+$("newGame").onclick=()=>{sfx("tap");start(false)};
+document.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>{mode=b.dataset.level;document.querySelectorAll("[data-level]").forEach(x=>x.classList.toggle("active",x===b));sfx("tap");start(false)});
+$("reveal").onclick=()=>{sfx("tap");$("rules").classList.toggle("hidden")};
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x===b));["play","daily","records"].forEach(p=>$(p+"Page").classList.toggle("hidden",p!==b.dataset.page));sfx("tap");if(b.dataset.page==="records")renderRecords();if(b.dataset.page==="daily")updateDaily()});
+$("today").textContent=new Date().toLocaleDateString("tr-TR",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+function updateDaily(){let v=read("rs_daily_"+todayKey(),null);$("dailyResult").textContent=v?(v.won?`Bugünkü bulmacayı ${v.tries} denemede${v.sec!=null?` (${formatTime(v.sec)})`:""} tamamladın. Yarın yeni şifre!`:"Bugünkü denemeni tamamladın. Yarın tekrar görüşürüz."):"Bugünün bulmacası henüz oynanmadı.";$("dailyStart").textContent=v?"GÜNLÜK BULMACAYI TEKRAR OYNA":"GÜNLÜK BULMACAYI OYNA"}
+$("dailyStart").onclick=()=>{let v=read("rs_daily_"+todayKey(),null);if(v&&v.won){alert("Bugünün bulmacasını zaten tamamladın! Yarın yeni bir şifre gelecek.");return}sfx("tap");document.querySelector('[data-page="play"]').click();start(true)};
+function renderRecords(){if(!records.length){$("leaderboard").innerHTML='<p class="info">Henüz kayıt yok. İlk rekoru sen oluştur!</p>';return}$("leaderboard").innerHTML="<ol>"+records.map(x=>`<li><strong>${x.tries} deneme</strong>${x.sec!=null?` · ⏱ ${formatTime(x.sec)}`:""} · ${x.mode} <span class=\"muted\">— ${x.date}</span></li>`).join("")+"</ol>"}
+$("clearRecords").onclick=()=>{if(confirm("Bu cihazdaki rekorlar silinsin mi?")){records=[];save("rs_records",records);sfx("clear");renderRecords()}};
+syncTheme();syncSoundBtn();start();updateDaily();renderRecords();
+})();
+</script>
+</body></html>
